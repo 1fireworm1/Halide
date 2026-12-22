@@ -51,6 +51,17 @@ int main() {
     // browser after running this tutorial.
     gradient.compile_to_lowered_stmt("gradient.stmt.html", {}, HTML);
 
+    // The empty argument list works for gradient because it has no
+    // external inputs. For a pipeline that reads a Param or ImageParam,
+    // infer_arguments() can construct the argument list automatically.
+    // For example:
+    //
+    // ImageParam input(UInt(8), 2, "input");
+    // Func copy_input("copy_input");
+    // copy_input(x, y) = input(x, y);
+    // copy_input.compile_to_lowered_stmt("copy_input.stmt.html",
+    //                                    copy_input.infer_arguments(), HTML);
+
     // You can usually figure out what code Halide is generating using
     // this pseudocode. In the next lesson we'll see how to snoop on
     // Halide at runtime.
